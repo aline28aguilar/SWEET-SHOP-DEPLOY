@@ -1,0 +1,74 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum Category {
+  CHOCOLATE
+  CANDY
+  CAKE
+  COOKIE
+  ICE_CREAM
+  PASTRY
+  OTHER
+}
+
+model User {
+  id            String         @id @default(uuid())
+  email         String         @unique
+  password      String
+  name          String
+  role          Role           @default(USER)
+  refreshTokens RefreshToken[]
+  purchases     Purchase[]
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+
+  @@map("users")
+}
+
+model RefreshToken {
+  id        String   @id @default(uuid())
+  token     String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@map("refresh_tokens")
+}
+
+model Sweet {
+  id        String     @id @default(uuid())
+  name      String
+  category  Category
+  price     Float
+  quantity  Int        @default(0)
+  purchases Purchase[]
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+
+  @@map("sweets")
+}
+
+model Purchase {
+  id        String   @id @default(uuid())
+  quantity  Int
+  totalPrice Float
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  sweetId   String
+  sweet     Sweet    @relation(fields: [sweetId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@map("purchases")
+}

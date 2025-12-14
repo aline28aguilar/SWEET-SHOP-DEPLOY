@@ -1,0 +1,41 @@
+# Commit Message Template
+# 
+# TDD Commit Types:
+#   red:      Write failing test (RED phase)
+#   green:    Implement code to pass test (GREEN phase)
+#   refactor: Improve code without changing behavior
+#
+# Standard Commit Types:
+#   feat:     A new feature
+#   fix:      A bug fix
+#   docs:     Documentation only changes
+#   style:    Code style changes (formatting, semicolons, etc)
+#   test:     Adding or updating tests
+#   build:    Build system or external dependencies
+#   ci:       CI configuration files and scripts
+#   chore:    Other changes that don't modify src or test files
+#   perf:     Performance improvements
+#   revert:   Reverts a previous commit
+#
+# Format: <type>(<scope>): <subject>
+#
+# Examples:
+#   red(auth): add failing test for user registration
+#   green(auth): implement user registration endpoint
+#   refactor(auth): extract password hashing to utils
+#   feat(sweets): add search functionality
+#   fix(inventory): correct quantity validation
+#
+# Subject line:
+#   - Use imperative mood ("add" not "added")
+#   - Don't capitalize first letter
+#   - No period at the end
+#   - Max 72 characters
+#
+# Body (optional):
+#   - Explain what and why vs. how
+#   - Wrap at 72 characters
+#
+# Footer (optional):
+#   - Reference issues: "Closes #123"
+#   - Breaking changes: "BREAKING CHANGE: description"

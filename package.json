@@ -1,0 +1,28 @@
+{
+  "name": "sweet-shop-management",
+  "version": "1.0.0",
+  "description": "A complete Sweet Shop Management System with TDD",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "backend:dev": "npm run dev --workspace=backend",
+    "backend:test": "npm run test --workspace=backend",
+    "backend:build": "npm run build --workspace=backend",
+    "frontend:dev": "npm run dev --workspace=frontend",
+    "frontend:test": "npm run test --workspace=frontend",
+    "frontend:build": "npm run build --workspace=frontend",
+    "test": "npm run backend:test && npm run frontend:test",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "prepare": "husky install"
+  },
+  "devDependencies": {
+    "husky": "^8.0.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
