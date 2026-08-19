@@ -62,7 +62,7 @@ export const SweetCard = ({ sweet }: SweetCardProps) => {
 
   const getImageUrl = () => {
     if (sweet.imageUrl) return sweet.imageUrl;
-    return imageMap[sweet.name] || null;
+    return imageMap[sweet.name] || undefined;
   };
 
   const [imgError, setImgError] = useState(false);
