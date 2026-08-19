@@ -37,8 +37,7 @@ COPY package*.json ./
 COPY prisma ./prisma/
 
 # Install production dependencies only
-RUN npm install --omit=dev
-
+RUN npm install
 # Generate Prisma client
 RUN npx prisma generate
 
