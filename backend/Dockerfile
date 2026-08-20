@@ -7,6 +7,7 @@ WORKDIR /app
 
 # Copy package files
 COPY package*.json ./
+RUN cat package.json | grep -A 2 '"prisma"'
 COPY prisma ./prisma/
 
 # Install dependencies
